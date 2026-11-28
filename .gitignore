@@ -1,0 +1,28 @@
+# Ignore extensionless compiled binaries (Linux ELF executables)
+*
+!*/
+!*.*
+
+# Compiled binaries and object files with extensions
+build/
+bin/
+*.out
+*.exe
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+
+# Backup and temporary files
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
