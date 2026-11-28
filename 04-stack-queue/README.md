@@ -207,6 +207,8 @@ and put them in the result expression.
 
 ### Code
 
+> Mã nguồn đầy đủ: [`infix_to_postfix.cpp`](./infix_postfix/infix_to_postfix.cpp)
+
 ```cpp
 //Assumed input: Infix expression, each token is separated by spaces
 //Token can be a number or an operator
@@ -387,6 +389,8 @@ Pop `X` and `Y`, then do `X t Y`, and push the result into the stack.
 After reading all tokens, the number left in the stack is the result of the expression.
 
 ### Code
+
+> Mã nguồn đầy đủ: [`evaluate_postfix.cpp`](./infix_postfix/evaluate_postfix.cpp)
 
 ```cpp
 #include <stdlib.h>
