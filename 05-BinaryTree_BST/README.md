@@ -105,7 +105,7 @@ Nếu thuật toán đúng, ta sẽ có output là các số trong BST có thứ
 
 ##### Thuật toán
 
-1. Đẩy `root` vào stack;
+1. Lần lượt đẩy `root->right` và `root->left` (nếu có), rồi đẩy `root` vào stack;
 
 2. Chạy vòng lặp `while` với điều kiện stack không rỗng;
 
@@ -121,7 +121,13 @@ void NLR(node *root)
 	if(!root) return;
 
 	stack<node*> s;
-	
+
+	if(root->right){
+		s.push(root->right);
+	}
+	if(root->left){
+		s.push(root->left);
+	}
 	s.push(root);
 
 	node *curr;
@@ -179,17 +185,14 @@ void LRN(node *root)
 			curr = curr->left;
 		}
 
-		node *peekNode = s.top();
+		curr = s.top()->right;
 
-		
-		if(peekNode->right && peekNode->right != lastVisited){
-			curr = peekNode->right;
+		if(curr->right && curr->right != lastVisited){
+			curr = curr->right;
 		}
-		// Khi luồng chạy quay ngược lại từ nhánh phải, biến lastVisited sẽ giúp
-		//node cha biết node bên phải của mình đã được duyệt hay chưa
-		else{ //lastVisited == peekNode->right
-			cout << peekNode->val << " ";
-			lastVisited = peekNode; //Lưu node vừa in ra
+		else{
+			cout << s.top()->val << " ";
+			lastVisited = s.top();
 			s.pop();
 		}
 	}
