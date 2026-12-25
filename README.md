@@ -23,11 +23,15 @@ IT003/
 │   │   └── linked_list_swapping.xopp              # File gốc Xournal++
 │   ├── insertion_sort_linked_list.cpp             # Sắp xếp chèn (Insertion Sort) trên DSLK đơn
 │   └── selection_sort_linked_list.cpp             # Các thao tác cơ bản & Selection Sort trên DSLK đơn
-└── 04-stack-queue/                                # Ngăn xếp & Hàng đợi (Stack & Queue)
-    ├── README.md                                  # Lý thuyết Stack, Queue và bài toán Infix/Postfix
-    └── infix_postfix/
-        ├── infix_to_postfix.cpp                   # Chuyển biểu thức trung tố (Infix) sang hậu tố (Postfix)
-        └── evaluate_postfix.cpp                   # Tính giá trị biểu thức hậu tố (Postfix)
+├── 04-stack-queue/                                # Ngăn xếp & Hàng đợi (Stack & Queue)
+│   ├── README.md                                  # Lý thuyết Stack, Queue và bài toán Infix/Postfix
+│   └── infix_postfix/
+│       ├── infix_to_postfix.cpp                   # Chuyển biểu thức trung tố (Infix) sang hậu tố (Postfix)
+│       └── evaluate_postfix.cpp                   # Tính giá trị biểu thức hậu tố (Postfix)
+├── 05-BinaryTree_BST/                             # Cây nhị phân & Cây nhị phân tìm kiếm (BST)
+│   └── README.md                                  # Tính chất, duyệt cây và các thao tác trên Binary Tree/BST
+└── 06-HashTable/                                  # Bảng băm (Hash Table)
+    └── README.md                                  # Lý thuyết, cài đặt Separate Chaining/Open Addressing & unordered_map
 ```
 
 ## Mục lục
@@ -49,6 +53,15 @@ IT003/
    - Cài đặt Stack & Queue bằng Linked List
    - Chuyển đổi Infix sang Postfix: [`infix_to_postfix.cpp`](./04-stack-queue/infix_postfix/infix_to_postfix.cpp)
    - Tính giá trị biểu thức Postfix: [`evaluate_postfix.cpp`](./04-stack-queue/infix_postfix/evaluate_postfix.cpp)
+5. **[05 - Cây nhị phân & BST (Binary Tree & Binary Search Tree)](./05-BinaryTree_BST/README.md)**
+   - Tính chất và cài đặt node cho Binary Tree / BST
+   - Duyệt cây không đệ quy bằng Stack: Inorder (LNR), Preorder (NLR), Postorder (LRN)
+   - In cây theo tầng, tìm level của node, độ sâu (chiều cao) cây bằng BFS / Queue
+   - Kiểm tra cây BST, tìm Successor/Predecessor và xóa node trong BST
+6. **[06 - Bảng băm (Hash Table)](./06-HashTable/README.md)**
+   - Tính chất, Load factor, hàm băm (Division & Multiplication) và độ phức tạp
+   - Xử lý đụng độ: Separate Chaining (Direct Chaining) & Open Addressing (Linear probing, Quadratic probing, Double hashing)
+   - Cài đặt Hash Table và sử dụng `unordered_map` trong C++ STL (`insert`, `at`, `find`, `erase`, cập nhật & duyệt phần tử)
 
 ## Biên dịch và chạy thử
 
