@@ -17,7 +17,7 @@ Một hash table sẽ có 2 stats:
 
 - `n`: The number of elements that the table is keeping.
 
-$$LoadFactor = n \div m$$
+$$\text{LoadFactor} = n \div m$$
 
 Load factor càng cao thì thời gian tìm kiếm càng lâu và dễ xảy ra đụng độ (collision).
 
@@ -32,15 +32,13 @@ Có 2 kiểu hash function:
 
 Chúng ta ánh xạ key tới một vị trí trên array bằng cách sử dụng phép modulo:
 
-$h(k) &\equiv k \mod table_size$
+$$h(k) \equiv k \bmod \text{table\_size}$$
 
 2. Hashing by multiplication
 
 Công thức như sau:
 
-\[
-h(k)=\lfloor m \times (k \times c \bmod 1)\rfloor
-\]
+$$h(k) = \lfloor m \times (k \times c \bmod 1) \rfloor$$
 
 Cụ thể, ta lấy key nhân với `c` (0 < `c` < 1), lấy phần thập phân (mod 1), rồi nhân với kích thước table (`m`).
 
@@ -69,7 +67,7 @@ Các phương pháp mà chúng ta học ở môn này gồm:
 
 - Linear probing
 
-$$H(key, i) = (h(key) + i) \bmod m$$
+$$H(\text{key}, i) = (h(\text{key}) + i) \bmod m$$
 
 <br>
 
@@ -77,11 +75,11 @@ i là số lần băm lại.
 
 - Quadratic probing
 
-$$H(key, i) = (h(key) + i^2) % m$$
+$$H(\text{key}, i) = (h(\text{key}) + i^2) \bmod m$$
 
 - Double hashing
 
-$$H(key, i) = (h1(key) + i * h2(key)) % m$$
+$$H(\text{key}, i) = (h_1(\text{key}) + i \cdot h_2(\text{key})) \bmod m$$
 
 Điểm lợi và hại của Open Addressing ngược với Separate Chaining:
 
