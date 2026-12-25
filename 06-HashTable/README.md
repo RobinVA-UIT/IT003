@@ -379,3 +379,176 @@ int main() {
 }
 
 ```
+
+---
+
+## III. STL
+
+Thư viện hash table có sẵn trong C++ là `unordered_map`
+
+### Cài đặt
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    unordered_map<int, string> um = {{1, "GG"}, {2, "EZ"}, {3, "WP"}};
+
+    for (auto i : um) {
+        cout << i.first << " " << i.second << '\n';
+    }
+
+    return 0;
+}
+```
+
+### Một số thao tác thường sử dụng 
+
+#### `insert()`
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    unordered_map<int, string> um = {{1, "GG"}, {2, "EZ"}, {3, "WP"}};
+
+	um.insert({4, "Wow"});
+	um.insert({1, "Damn"}); // Vì trùng key, nên sẽ không insert phần tử 
+
+    for (auto i : um) {
+        cout << i.first << " " << i.second << '\n';
+    }
+
+    return 0;
+}
+```
+
+#### `at()`
+
+Đây là hàm dùng để truy cập phần tử trong hash table. Prototype của hàm này như sau:
+
+```cpp
+T& at( const Key& key );
+```
+
+Nó sẽ return tham chiếu tới Value mà Key trỏ tới.
+
+Khi truy cập phần tử, NÊN dùng hàm này thay cho toán tử `[]`, vì toán tử `[]` sẽ tự động tạo Value mặc định tại Key nếu Key trước đó 
+không có phần tử nào, sau đó return cho chúng ta.
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+
+using namespace std;
+
+int main() {
+    unordered_map<int, string> um = {{1, "GG"}, {2, "EZ"}, {3, "WP"}};
+
+    cout << um.at(2);  // EZ
+    // cout << '\n' << um.at(4); //std::out_of_range
+    cout << '\n' << um[4];  // Trả về chuỗi rỗng
+
+    return 0;
+}
+```
+
+#### Update elements
+
+Ở đây ta sử dụng toán tử `[]` để cập nhật Value.
+
+Như đã đề cập trước đó, nếu tại Key X mà chưa từng có Value, nó sẽ tạo mới tại key X ấy. Đây là một tính chất vô cùng phù hợp 
+để áp dụng vô các bài toán như đếm số lần xuất hiện của Value, v.v.
+
+```cpp
+#include <iostream>
+#include <unordered_map>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    unordered_map<int, int> um;
+    vector<int> arr;
+
+    int n;
+    cin >> n;
+
+    int inp;
+    for (int i = 0; i < n; ++i) {
+        cin >> inp;
+        arr.push_back(inp);
+    }
+
+    // Value = số lần xuất hiện trong arr
+    for (auto& x : arr) {
+        um[x]++;
+    }
+
+    // Đếm số lần xuất hiện của số 3 và số 6
+    auto it_3 = um.find(3);
+    if (it_3 == um.end()) {
+        cout << "3 : " << 0;
+    } else {
+        cout << "3 : " << it_3->second;
+    }
+
+    cout << '\n';
+    auto it_6 = um.find(6);
+    if (it_6 == um.end()) {
+        cout << "6 : " << 0;
+    } else {
+        cout << "6 : " << it_6->second;
+    }
+
+    return 0;
+}
+```
+
+#### `find()`
+
+Prototype:
+
+```cpp
+iterator find( const Key& key );
+```
+
+Hàm này return một iterator, nên ta cần dùng operator `->` để truy cập Key và Value.
+
+Cách dùng như code minh họa ở phần `Update element`: Truyền tham số là Key cần tìm value.
+
+- Nếu tồn tại Value: Trả về iterator là cặp Key - Value cần tìm.
+
+- Nếu không tồn tại Value: Trả về iterator `end()`. Cứ xem cái này là `nullptr` cũng được (nhưng không được phép so sánh với `nullptr` nhé).
+
+#### Traverse
+
+```cpp
+for(const auto& i = um.begin(); i != um.end(); i++){
+	//....
+}
+```
+
+#### `erase()`
+
+Có 2 kiểu dùng hàm này:
+
+1. Truyền Key:
+
+```cpp
+size_type erase( const Key& key );
+```
+
+Trả về số lượng phần tử đã xóa (0 hoặc 1).
+
+2. Truyền iterator:
+
+```cpp
+iterator erase( iterator pos );
+```
